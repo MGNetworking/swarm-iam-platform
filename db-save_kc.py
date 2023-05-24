@@ -7,7 +7,7 @@ DB_HOST = "localhost"
 DB_PORT = "5400"
 DB_USER = "kc_db"
 DB_PASSWORD = "<SUPPRIME>"
-DB_NAME = "kc_db"
+DB_NAME = "max_admin"
 
 # Configuration des paramètres de la sauvegarde
 BACKUP_DIR_host = "./postgres_home/backups"
