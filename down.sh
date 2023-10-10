@@ -1,6 +1,14 @@
 #!/bin/bash
-# Ce programme permet de supprimer le docker compose en relation avec
+
+# Ce programme permet de supprimer le conteneur en cours d'exécution via
 # l'environnement sélectionner.
+
+# Vérifie si le script est exécuté avec sudo
+if [ "$EUID" -ne 0 ]; then
+    echo "Ce script nécessite des privilèges d'administrateur. Veuillez entrer votre mot de passe."
+    sudo "$0" "$@"  # Exécutez à nouveau le script avec sudo
+    exit 1
+fi
 
 env=("dev" "pre" "prod" "nas")
 echo "Voici la liste des conteneurs postgres-db ou keycloak en cours d'exécution"
@@ -25,15 +33,9 @@ if [ -n "${env[$choix]}" ]; then
 fi
 
 if $trouver; then
-    echo "Suppression des conteneur"
+    echo "*****************************"
+    echo "Stope et Supprime les conteneurs postgres-db et keycloak"
     docker-compose -f docker-compose-"$selection".yml down
-
-    # Affichage des images et conteneur toujours actif
-    echo "La liste des processus toujours en cours d'exécution"
-    docker ps | grep "postgres-db\|keycloak"
-
-    echo "La liste des images Postgres et keycloak"
-    docker images | grep "postgres-\|keycloak"
 
 else
    echo "Votre choix de sélection n'est pas présent dans la liste"
