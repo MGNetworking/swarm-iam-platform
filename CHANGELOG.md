@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/MGNetworking/swarm-iam-platform/compare/v4.1.0...v4.1.1) (2026-12-05)
+
+
+### Documentation
+
+* add technical, commercial and Keycloak capacity reviews ([0fc7da9](https://github.com/MGNetworking/swarm-iam-platform/commit/0fc7da9aacdf01369f40301c8fbee06d86935da8))
+
 ## [4.1.0](https://github.com/MGNetworking/swarm-iam-platform/compare/v4.0.3...v4.1.0) (2026-05-12)
 
 
